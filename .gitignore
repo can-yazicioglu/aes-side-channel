@@ -1,0 +1,5 @@
+traces/
+__pycache__/
+*.pyc
+firmware/test_host
+.pytest_cache/

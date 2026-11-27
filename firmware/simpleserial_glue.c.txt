@@ -1,0 +1,30 @@
+/* Sketch for a ChipWhisperer simpleserial target (copy into
+ * chipwhisperer/firmware/mcu/<your-target>/ and wire into its makefile).
+ * UNTESTED until you have the board. Check names against the
+ * simpleserial-aes example of your installed ChipWhisperer version.
+ *
+ * Commands:  'k' 16 bytes -> set key
+ *            'p' 16 bytes -> encrypt unmasked, trigger high around round 1
+ *            'm' 16 bytes -> encrypt masked; masks from the on-chip RNG
+ */
+#include "hal.h"
+#include "simpleserial.h"
+#include "aes_masked.h"
+static uint8_t rk[176];
+static uint8_t set_key(uint8_t *k, uint8_t len) { aes128_expand_key(k, rk); return 0; }
+static uint8_t enc(uint8_t *pt, uint8_t len) {
+    trigger_high(); aes128_encrypt(rk, pt); trigger_low();
+    simpleserial_put('r', 16, pt); return 0;
+}
+static uint8_t enc_masked(uint8_t *pt, uint8_t len) {
+    uint8_t m_in = rng_byte(), m_out = rng_byte();   /* TODO: your target's TRNG */
+    trigger_high(); aes128_encrypt_masked(rk, pt, m_in, m_out); trigger_low();
+    simpleserial_put('r', 16, pt); return 0;
+}
+int main(void) {
+    platform_init(); init_uart(); trigger_setup(); simpleserial_init();
+    simpleserial_addcmd('k', 16, set_key);
+    simpleserial_addcmd('p', 16, enc);
+    simpleserial_addcmd('m', 16, enc_masked);
+    while (1) simpleserial_get();
+}

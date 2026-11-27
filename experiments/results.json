@@ -1,0 +1,26 @@
+[
+  {
+    "sigma": 0.5,
+    "unmasked_1st_order": 20,
+    "masked_1st_order": null,
+    "masked_2nd_order": 300
+  },
+  {
+    "sigma": 1.0,
+    "unmasked_1st_order": 50,
+    "masked_1st_order": null,
+    "masked_2nd_order": 500
+  },
+  {
+    "sigma": 2.0,
+    "unmasked_1st_order": 100,
+    "masked_1st_order": null,
+    "masked_2nd_order": 2000
+  },
+  {
+    "sigma": 4.0,
+    "unmasked_1st_order": 500,
+    "masked_1st_order": null,
+    "masked_2nd_order": null
+  }
+]
