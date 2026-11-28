@@ -1,0 +1,20 @@
+{
+  "model": "single-byte fault before the last MixColumns (round 9), unknown position",
+  "trials": 2000,
+  "seeds": 20,
+  "keys_per_seed": 100,
+  "faults_for_full_key": {
+    "median": 13,
+    "mean": 14.37,
+    "min": 8,
+    "p25": 11,
+    "p75": 17,
+    "p90": 21,
+    "max": 39
+  },
+  "source_comparison": {
+    "Dusart_et_al_[S2]_full_key_bound": "< 50 faulty ciphertexts",
+    "Piret_Quisquater_[S1]_stronger_round8_model": "2 faulty ciphertexts"
+  },
+  "every_trial_recovered_correct_key": true
+}
