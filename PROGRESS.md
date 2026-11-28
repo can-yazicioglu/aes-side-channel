@@ -45,12 +45,18 @@ A new chat can continue from this file plus the repository alone.
   (worked maths, 30-minute path, 20 interview Q&A); docs/CLAIMS.md with a
   regeneration check (experiments/check_claims.py); REPORT.md. Gate 6.
 
+- Phase 5 (stretch): redundancy countermeasure in firmware
+  (aes128_encrypt_redundant) that defeats the single-fault DFA, with the
+  identical-double-fault bypass documented (docs/COUNTERMEASURE.md,
+  tests/test_countermeasure.py); fixed-vs-random TVLA (sca/tvla.py) showing
+  unmasked first-order leakage, masking stopping it, and the second-order test
+  breaking the masking (tests/test_tvla.py). README/CLAIMS updated. Gate 5.
+
 ## In progress
-- Phase 7: fresh-eyes review (>= 2 rounds).
+- Phase 7: fresh-eyes review (>= 2 rounds) - reviewer agent running.
 
 ## Next
-- Phase 8: release audit + GitHub (gated on GO PUBLIC).
-- Phase 5 (stretch, only if time after 7-8): redundancy countermeasure + TVLA.
+- Phase 8: final release audit; GitHub publish gated on GO PUBLIC.
 
 ## How to reproduce so far
 - `make test` - C test + Python unit tests (existing).

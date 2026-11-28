@@ -43,3 +43,14 @@ Baseline recorded before any change (Phase 0):
 - PASS  no overclaim words in README
 - PASS  full test suite passes
 - RESULT: all checks passed
+
+## Gate 5 - 2026-11-28 21:56 UTC
+- PASS  countermeasure defeats DFA + TVLA
+- RESULT: all checks passed
+
+## Gate 6 - 2026-11-28 21:58 UTC
+- PASS  README fault numbers regenerate exactly
+- PASS  README heat map image exists
+- PASS  no overclaim words in README
+- PASS  full test suite passes
+- RESULT: all checks passed
