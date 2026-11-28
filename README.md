@@ -24,15 +24,64 @@ Reproduce: `make sim` (about 3 minutes on a laptop).
 |---|---:|---:|---:|
 | ChipWhisperer-Nano (STM32F0) | _todo_ | _todo_ | _todo_ |
 
+## Fault injection (simulated)
+
+The active-attack counterpart to the CPA above: a simulated fault-injection
+campaign and differential fault analysis (DFA). No chip is glitched. The target
+is a documented software model (`sca/target_model.py`), and every number below
+comes from it.
+
+A single-byte fault injected before the last MixColumns of AES-128 spreads to
+four ciphertext bytes. The DFA (Dusart, Letourneux, Vivolo, 2003) reads the last
+round key four bytes at a time from correct/faulty ciphertext pairs, then
+inverts the key schedule for the master key.
+
+Faults needed for the full key (2000 trials: 20 seeds x 100 random keys):
+
+| Metric | Value |
+|---|---:|
+| Median | 13 |
+| 25th-75th percentile | 11-17 |
+| Maximum | 39 |
+| Trials recovering the correct key | 2000 / 2000 |
+
+Dusart et al. bound this model at under 50 faulty ciphertexts; Piret and
+Quisquater reach the key in 2, using a stronger fault one round earlier that
+diffuses to all 16 bytes. The larger count here is expected for the round-9
+model, not a weakness.
+
+![Simulated fault-injection outcome map](experiments/campaign/heatmap.png)
+
+One campaign over the (offset, width) grid: a weak-glitch NORMAL band, a FAULT
+region whose offset selects the disturbed round, and a RESET band where the
+glitch is too strong.
+
+Reproduce (all simulated):
+
+    make attack                              # end-to-end: scan, recover the key, check it (seconds)
+    python experiments/dfa_fault_counts.py   # the fault-count table above (~25 s)
+    python experiments/run_campaign.py       # the outcome map CSV and heat map
+
+All fault-injection results come from a simulated target; no hardware was
+glitched.
+
 ## What is here
 
 - `firmware/aes_masked.c`: AES-128 in C99, unmasked and masked (table
   recomputation, one mask pair per encryption). `make c-test` checks the
-  FIPS-197 vector and that all 65,536 mask pairs give the same ciphertext.
+  FIPS-197 vector and that all 65,536 mask pairs give the same ciphertext. A
+  test-only fault hook (`-DAES_FAULT`) corrupts one state byte at a chosen
+  round; the normal build is byte-for-byte unchanged.
 - `sca/`: S-box, leakage simulator, CPA (Brier et al., CHES 2004) and
-  second-order CPA with centred-product combining (Prouff et al., 2009).
+  second-order CPA with centred-product combining (Prouff et al., 2009). Also
+  the fault pieces: an independent Python AES oracle (`aes_fault.py`), the
+  simulated target model (`target_model.py`), the campaign runner
+  (`campaign.py`) and the DFA (`dfa.py`).
 - `capture/capture.py`: ChipWhisperer capture script (untested until the board arrives).
-- `experiments/`: scripts that produce every number in this README.
+- `experiments/`: scripts that produce every number in this README, including
+  the fault campaign, the DFA fault-count measurement and the end-to-end attack.
+- `docs/`: sources, plan, the fault explainer, the claims table and the
+  verification log.
 - `tests/`: `make test` runs the C and Python tests.
 
 ## Threat model and limits (stated, not hidden)
@@ -45,6 +94,14 @@ Reproduce: `make sim` (about 3 minutes on a laptop).
 - The masking scheme uses one mask for all 16 bytes and rebuilds the table
   each encryption, which leaks the masks horizontally. It is a baseline to
   measure, not a recommendation.
+- The fault campaign is simulated end to end. The target model is a stand-in
+  for a real glitch bench: it chooses the faulted round from the glitch offset
+  and faults a single byte. On real hardware the mapping from glitch parameters
+  to a clean single-byte fault is far messier, which is the hard part of a real
+  attack, not the DFA.
+- The DFA assumes single-byte faults before the last MixColumns with an unknown
+  value and position. Faults in other rounds are collected but not usable by
+  this analysis; they are filtered out, not counted.
 
 ## Next steps
 
