@@ -1,0 +1,49 @@
+{
+  "threshold": 4.5,
+  "results": [
+    {
+      "kind": "unmasked",
+      "order": 1,
+      "n": 20000,
+      "sigma": 1.0,
+      "max_abs_t": [
+        142.77,
+        141.3
+      ],
+      "leak_detected": true
+    },
+    {
+      "kind": "unmasked",
+      "order": 2,
+      "n": 20000,
+      "sigma": 1.0,
+      "max_abs_t": [
+        2.25,
+        1.46
+      ],
+      "leak_detected": false
+    },
+    {
+      "kind": "masked",
+      "order": 1,
+      "n": 20000,
+      "sigma": 1.0,
+      "max_abs_t": [
+        2.25,
+        2.42
+      ],
+      "leak_detected": false
+    },
+    {
+      "kind": "masked",
+      "order": 2,
+      "n": 20000,
+      "sigma": 1.0,
+      "max_abs_t": [
+        35.2,
+        33.93
+      ],
+      "leak_detected": true
+    }
+  ]
+}
