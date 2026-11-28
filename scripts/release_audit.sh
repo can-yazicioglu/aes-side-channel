@@ -50,9 +50,11 @@ gcc -std=c99 -O1 -g -DAES_FAULT -fsanitize=address,undefined -fPIC -shared firmw
   >/tmp/ra_libsan 2>&1 && note "fault lib builds under sanitizers" || { bad "fault lib sanitizer build"; tail -10 /tmp/ra_libsan; }
 
 # --- 5. secret scan ------------------------------------------------------- #
+# (exclude this script, which legitimately contains the detector patterns)
 echo "-- secret scan"
 if grep -rInE "(BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN OPENSSH)" \
-    --include=*.py --include=*.c --include=*.h --include=*.md --include=*.sh --include=*.json . ; then
+    --include=*.py --include=*.c --include=*.h --include=*.md --include=*.sh --include=*.json \
+    --exclude=release_audit.sh . ; then
   bad "possible secret found above"
 else
   note "no secrets"
