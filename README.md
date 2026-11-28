@@ -1,5 +1,7 @@
 # Power side-channel attack on AES-128, and a masked countermeasure
 
+[![CI](https://github.com/can-yazicioglu/aes-side-channel/actions/workflows/ci.yml/badge.svg)](https://github.com/can-yazicioglu/aes-side-channel/actions/workflows/ci.yml)
+
 Correlation power analysis (CPA) recovers an AES-128 key from power
 traces. First-order Boolean masking stops that attack; a second-order
 attack breaks the masking again. This repository measures all three on
