@@ -52,11 +52,20 @@ A new chat can continue from this file plus the repository alone.
   unmasked first-order leakage, masking stopping it, and the second-order test
   breaking the masking (tests/test_tvla.py). README/CLAIMS updated. Gate 5.
 
+- Phase 7: fresh-eyes review. Round 1 (code) done - no correctness bugs found;
+  two verification-strength findings fixed (real baseline byte-identical gate;
+  campaign logs the backend's seed) and recorded in docs/REVIEW.md. Round 2
+  (docs vs evidence/sources) running.
+- Phase 8: release audit PASSES on a fresh clone (-Werror, ASan/UBSan, secrets,
+  licence, links, codespell, clean git history). GitHub publish (PR, merge,
+  description, v0.2.0 tag) held until GO PUBLIC.
+
 ## In progress
-- Phase 7: fresh-eyes review (>= 2 rounds) - reviewer agent running.
+- Phase 7 Round 2 review; then final confirming round if needed.
 
 ## Next
-- Phase 8: final release audit; GitHub publish gated on GO PUBLIC.
+- On GO PUBLIC: open PR, wait for CI, merge linear, tag v0.2.0, set repo
+  description and topics, check the rendered README.
 
 ## How to reproduce so far
 - `make test` - C test + Python unit tests (existing).
