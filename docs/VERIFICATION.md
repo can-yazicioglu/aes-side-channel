@@ -32,3 +32,7 @@ Baseline recorded before any change (Phase 0):
 ## Gate 3 - 2026-11-28 21:35 UTC
 - PASS  DFA recovers key + sanity checks that must fail
 - RESULT: all checks passed
+
+## Gate 4 - 2026-11-28 21:37 UTC
+- PASS  end-to-end scan->fault->key->check
+- RESULT: all checks passed

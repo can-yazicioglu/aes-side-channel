@@ -35,8 +35,13 @@ A new chat can continue from this file plus the repository alone.
   every trial correct; well under Dusart's < 50, far above Piret-Quisquater's 2
   (weaker round-9 model). Deterministic across two runs. Gate 3.
 
+- Phase 4: end-to-end attack (experiments/fault_end_to_end.py) scans the grid,
+  locates the fault region, collects faulty ciphertexts, keeps the exploitable
+  round-9 ones, recovers the key and checks it; exits non-zero on a wrong key.
+  Gate 4.
+
 ## In progress
-- Phase 4: end-to-end one command.
+- Phase 6: README section, FAULT_EXPLAINER.md, CLAIMS.md.
 
 ## Next
 - Phase 5 (stretch): redundancy countermeasure + TVLA.
