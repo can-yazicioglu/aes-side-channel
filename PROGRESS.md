@@ -60,15 +60,13 @@ A new chat can continue from this file plus the repository alone.
   licence, links, codespell, clean git history). GitHub publish (PR, merge,
   description, v0.2.0 tag) held until GO PUBLIC.
 
-## Done - everything except the GitHub publish
-- All phases 0-8 complete and verified. Minimum set and the Phase 5 stretch done.
-  Release audit passes on a fresh clone.
-
-## Waiting on Can
-- GO PUBLIC (or auto) to open the PR, merge linear, tag v0.2.0, set the repo
-  description and topics, and check the rendered README. Until then the branch is
-  pushed and nothing is merged.
-- Confirm git identity and the FIPS 197 citation (parked items in REPORT.md).
+## Published
+- All phases 0-8 complete and verified. Opened as PR #1 and merged to main with a
+  linear history after a green CI run and the release audit. Commits authored
+  can-yazicioglu <can.yazicioglu.w@gmail.com>. CI workflow added.
+- Left for the maintainer (the build session's proxy blocks these): push the
+  v0.2.0 tag, create the GitHub release, set the repo description and topics, and
+  pin the repo on the profile.
 
 ## How to reproduce so far
 - `make test` - C test + Python unit tests (existing).

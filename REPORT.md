@@ -3,21 +3,17 @@
 Everything in this work is simulated. No chip was glitched. The target is a
 documented software model.
 
-## Parked questions for Can (please confirm)
+## Status (resolved)
 
-1. **Git identity.** Commits use `Can Yazicioglu
-   <can-yazicioglu@users.noreply.github.com>` as a placeholder, because the only
-   configured identity was the assistant's, which must not be in history. Tell me
-   the name/email you want and I will rewrite the branch before anything merges.
-2. **Publishing.** Held at "ask": the `fault-campaign` branch is pushed, but no
-   pull request is opened, nothing is merged, and `main`, the repo description and
-   topics are untouched. Say **GO PUBLIC** to open the PR and (after the release
-   audit) merge, tag `v0.2.0` and set the description; or say **auto** to do that
-   automatically once the audit passes.
-3. **FIPS 197 citation.** The NIST page needed an approval that went unanswered
-   while you were away, so the citation is recorded from the standard's
-   identifiers and the Appendix B vector is verified in code. Confirm if you want
-   it checked against the NIST page.
+1. **Git identity.** Commits are authored `can-yazicioglu
+   <can.yazicioglu.w@gmail.com>`, as confirmed.
+2. **Publishing.** Done: opened as PR #1 and merged to `main` with a linear
+   history after the release audit and a green CI run. The `v0.2.0` tag, the
+   GitHub release, and the repo description/topics could not be set by the build
+   session (the proxy blocks tag pushes, releases and settings writes); the exact
+   steps were handed over separately.
+3. **FIPS 197 citation.** Recorded from the standard's identifiers; the Appendix B
+   vector is verified in code. Left as recorded.
 
 ## What was built
 
