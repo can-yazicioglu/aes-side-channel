@@ -76,3 +76,11 @@ result exists (the hardware table is all _todo_).
 
 Outcome: no result changed; three documentation wording fixes. The substance
 (numbers, sources, backing) was confirmed correct.
+
+## Status
+
+Two fresh-eyes rounds complete. Both confirmed the results are correct and
+reproduce exactly; neither found a wrong number or an unbacked claim. All six
+findings (two verification-strength, one WIP gap, three documentation wording)
+were fixed and each fix re-verified against the code and the sources. Nothing
+material remained, so the review is closed here.
