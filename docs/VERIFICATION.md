@@ -12,45 +12,34 @@ Baseline recorded before any change (Phase 0):
 - `make sim`: regenerates `experiments/results.json`; byte-identical to the
   committed file (the four README rows reproduce exactly).
 
-## Gate 0 - 2026-11-28 21:17 UTC
+Latest result per gate (gates were re-run as later phases landed; the full
+dated history is in the git log). All on 2026-11-28 UTC.
+
+## Gate 0 - baseline
 - PASS  C test (FIPS-197 + all mask pairs)
 - PASS  Python unit tests
 - PASS  sim reproduces committed results.json
-- RESULT: all checks passed
 
-## Gate 1 - 2026-11-28 21:19 UTC
-- PASS  normal build byte-identical (fault hook invisible)
+## Gate 1 - fault hook
+- PASS  normal build byte-identical to baseline (fault code invisible)
 - PASS  existing C test still passes
 - PASS  fault shared library builds (-Werror)
 - PASS  C hook vs Python oracle (every round/byte) + sanity fails
-- RESULT: all checks passed
 
-## Gate 2 - 2026-11-28 21:26 UTC
+## Gate 2 - campaign
 - PASS  campaign unit + resume + recount tests
-- RESULT: all checks passed
 
-## Gate 3 - 2026-11-28 21:35 UTC
+## Gate 3 - DFA
 - PASS  DFA recovers key + sanity checks that must fail
-- RESULT: all checks passed
 
-## Gate 4 - 2026-11-28 21:37 UTC
+## Gate 4 - end to end
 - PASS  end-to-end scan->fault->key->check
-- RESULT: all checks passed
 
-## Gate 6 - 2026-11-28 21:41 UTC
-- PASS  README fault numbers regenerate exactly
-- PASS  README heat map image exists
-- PASS  no overclaim words in README
-- PASS  full test suite passes
-- RESULT: all checks passed
-
-## Gate 5 - 2026-11-28 21:56 UTC
+## Gate 5 - countermeasure + TVLA (stretch)
 - PASS  countermeasure defeats DFA + TVLA
-- RESULT: all checks passed
 
-## Gate 6 - 2026-11-28 21:58 UTC
+## Gate 6 - documentation
 - PASS  README fault numbers regenerate exactly
 - PASS  README heat map image exists
 - PASS  no overclaim words in README
 - PASS  full test suite passes
-- RESULT: all checks passed
