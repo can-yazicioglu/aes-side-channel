@@ -1,4 +1,5 @@
 numpy>=1.26
 pytest>=8
+matplotlib>=3.7   # fault-campaign heat map and TVLA plots
 # for real captures only:
 # chipwhisperer

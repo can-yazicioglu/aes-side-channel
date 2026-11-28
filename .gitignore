@@ -4,3 +4,7 @@ __pycache__/
 firmware/test_host
 .pytest_cache/
 build/
+
+# regenerable campaign data (figure is kept for the README)
+experiments/campaign/log.jsonl
+experiments/campaign/outcome_map.csv
