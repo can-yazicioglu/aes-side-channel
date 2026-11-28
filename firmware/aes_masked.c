@@ -90,3 +90,22 @@ void aes128_encrypt_masked(const uint8_t rk[176], uint8_t s[16], uint8_t m_in, u
     }
     for (int i = 0; i < 16; i++) s[i] ^= m_out;                      /* unmask ciphertext */
 }
+
+#ifdef AES_FAULT
+/* Fault hook: unmasked encryption with a single-byte state fault injected at
+ * the start of round `fround` (before SubBytes), XORing `fval` into byte
+ * `fbyte`. Only compiled into the test/shared build (-DAES_FAULT); the normal
+ * object file above is byte-for-byte unchanged because this is not seen without
+ * the macro. Mirrors aes128_encrypt exactly apart from the one injection line. */
+void aes128_encrypt_fault(const uint8_t rk[176], uint8_t s[16],
+                          int fround, int fbyte, uint8_t fval) {
+    add_rk(s, rk);
+    for (int r = 1; r <= 10; r++) {
+        if (r == fround && fval != 0) s[fbyte] ^= fval;   /* single-byte fault, before SubBytes */
+        for (int i = 0; i < 16; i++) s[i] = SBOX[s[i]];
+        shift_rows(s);
+        if (r != 10) mix_columns(s);
+        add_rk(s, rk + 16 * r);
+    }
+}
+#endif
