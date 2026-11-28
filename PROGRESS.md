@@ -1,0 +1,39 @@
+# Progress: simulated fault-injection campaign
+
+Branch: `fault-campaign`. Everything simulated; no chip is glitched.
+A new chat can continue from this file plus the repository alone.
+
+## Parked questions for Can (also at the top of REPORT_B)
+- Git identity: commits use `Can Yazicioglu <can-yazicioglu@users.noreply.github.com>`
+  as a placeholder; say if you want a different name/email (branch can be
+  rewritten before anything merges).
+- PUBLISH: held at "ask". Branch is pushed; no PR/merge/description/tag until you
+  type GO PUBLIC. Say "auto" to merge automatically once the release audit passes.
+- FIPS 197 page needed an approval that went unanswered; citation recorded from
+  the standard's identifiers and verified computationally. Confirm if you want.
+
+## Done
+- Phase 0: read the whole repo; baseline recorded and reproduced; primary
+  sources read and recorded (docs/SOURCES.md); docs/FAULT_PLAN.md,
+  docs/FAULT_NOTES.md, docs/DECISIONS.md written. Gate 0.
+- Phase 1: fault hook `aes128_encrypt_fault` behind `#ifdef AES_FAULT`; normal
+  build proved byte-identical; independent Python oracle (sca/aes_fault.py);
+  ctypes loader (sca/caes.py); oracle cross-check for every round/byte and a
+  deterministic planted-bug test (tests/test_fault.py). Gate 1.
+
+## In progress
+- Phase 2: target model + campaign runner.
+
+## Next
+- Phase 3: DFA key recovery + fault-count measurement.
+- Phase 4: end-to-end one command.
+- Phase 5 (stretch): redundancy countermeasure + TVLA.
+- Phase 6: README section, FAULT_EXPLAINER.md, CLAIMS.md.
+- Phase 7: fresh-eyes review (>= 2 rounds).
+- Phase 8: release audit + GitHub (gated on GO PUBLIC).
+
+## How to reproduce so far
+- `make test` - C test + Python unit tests (existing).
+- `make sim` - regenerate the existing README table (~90 s).
+- `make fault-test` - Phase 1 oracle (C hook vs Python mirror).
+- `scripts/gate.sh 0` / `scripts/gate.sh 1` - re-run the phase gates.

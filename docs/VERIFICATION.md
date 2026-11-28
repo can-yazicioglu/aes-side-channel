@@ -1,0 +1,26 @@
+# Verification log
+
+Each phase ends with `scripts/gate.sh <n>`, which runs every check for that
+phase and appends a dated entry below. The next phase starts only after its gate
+passes. Everything here is on the simulated target.
+
+Baseline recorded before any change (Phase 0):
+- Toolchain: gcc 13.3.0, Python 3.13, numpy 2.5.3, pytest 9.1.1 (also recorded
+  per-run in `docs/ENVIRONMENT.md`).
+- `make c-test`: FIPS-197 vector and all 65,536 mask pairs agree.
+- `make test`: 4 Python unit tests pass.
+- `make sim`: regenerates `experiments/results.json`; byte-identical to the
+  committed file (the four README rows reproduce exactly).
+
+## Gate 0 - 2026-11-28 21:17 UTC
+- PASS  C test (FIPS-197 + all mask pairs)
+- PASS  Python unit tests
+- PASS  sim reproduces committed results.json
+- RESULT: all checks passed
+
+## Gate 1 - 2026-11-28 21:19 UTC
+- PASS  normal build byte-identical (fault hook invisible)
+- PASS  existing C test still passes
+- PASS  fault shared library builds (-Werror)
+- PASS  C hook vs Python oracle (every round/byte) + sanity fails
+- RESULT: all checks passed
