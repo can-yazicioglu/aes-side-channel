@@ -58,6 +58,12 @@ case "$PHASE" in
   5)
     check "countermeasure defeats DFA + TVLA" $PY -m pytest -q tests/test_countermeasure.py tests/test_tvla.py
     ;;
+  6)
+    check "README fault numbers regenerate exactly" $PY experiments/check_claims.py
+    check "README heat map image exists" test -f experiments/campaign/heatmap.png
+    check "no overclaim words in README" bash -c '! grep -niE "\b(state[ -]of[ -]the[ -]art|groundbreaking|world[- ]class|cutting[- ]edge)\b" README.md docs/FAULT_EXPLAINER.md'
+    check "full test suite passes" bash -c 'make test >/dev/null 2>&1'
+    ;;
   *)
     echo "unknown phase $PHASE"; exit 2 ;;
 esac
