@@ -86,9 +86,10 @@ the master key. Verified by `inv_key_schedule_master_from_last` (recovers
   needs 5 faults to fix one diagonal, about 10 ciphertexts for 4 bytes without
   known fault position, and "less than 50" for the whole key. This loose bound
   is what the measured median (Phase 3) is compared against.
-- **Piret-Quisquater [S1]** (stronger model, fault one round earlier, between
-  the two last MixColumns): 2 faulty ciphertexts for the full AES-128 key,
-  because the fault diffuses to all 16 bytes. Not the model implemented here, so
+- **Piret-Quisquater [S1]** (stronger model, fault one round earlier, entering
+  round 8 - before the last two MixColumns): 2 faulty ciphertexts for the full
+  AES-128 key, because the fault then diffuses through two MixColumns to all 16
+  bytes. Not the model implemented here, so
   our count is expected to be larger, and that is correct, not a weakness.
 - **Tunstall et al. [S3]**: a single fault at the input of round 8 cuts the key
   to about 2^8 candidates. Listed only for comparison.

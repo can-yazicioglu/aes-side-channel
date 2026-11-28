@@ -41,4 +41,38 @@ work-in-progress gap now closed.
 
 ## Round 2 - documentation (every new sentence against the evidence and sources)
 
-(pending)
+The reviewer reran the reproductions (`check_claims.py`, `dfa_fault_counts.py`,
+`run_tvla.py`, `make attack`, `make test`), confirmed every README number
+reproduces exactly (median 13, IQR 11-17, max 39, 2000/2000; the TVLA pattern;
+the FAULT_NOTES worked example byte-for-byte), checked the source attributions
+(2 faults -> Piret-Quisquater, under 50 -> Dusart et al.), and confirmed the two
+Round-1 fixes hold. No number failed to reproduce and no claim was unbacked.
+Three low-severity wording issues, all fixed:
+
+**F4 [low] - FAULT_EXPLAINER.md gave the MixColumns spread as
+`(2.delta, 3.delta, delta, delta)`.** That is a matrix row; the single-byte-fault
+output difference is a matrix *column*, `(2.delta, delta, delta, 3.delta)` for a
+row-0 fault. It contradicted FAULT_NOTES.md, source [S2], and the code
+(`dfa.OUTDIFF[0][1] == (2, 1, 1, 3)`). Non-material to the attack (the coefficient
+multiset {1,1,2,3} is unchanged and the solver enumerates all rows/deltas from the
+real MixColumns), but wrong in the explainer.
+- Fix: both occurrences corrected to `(2.delta, delta, delta, 3.delta)` and
+  relabelled "a column of the MixColumns matrix". Verified against `dfa.OUTDIFF`.
+
+**F5 [low] - FAULT_NOTES.md described the Piret-Quisquater fault as "between the
+two last MixColumns".** That location (entering round 9) gives a 4-byte spread,
+which contradicts the same sentence's "diffuses to all 16 bytes" and source [S1]
+(entering round 8, before the last two MixColumns). README and FAULT_EXPLAINER
+state it correctly.
+- Fix: FAULT_NOTES now says "entering round 8 - before the last two MixColumns...
+  diffuses through two MixColumns to all 16 bytes", matching [S1].
+
+**F6 [very low] - README intro read as if the hardware measurement were done**
+("measures all three ... then on a real microcontroller"), though no hardware
+result exists (the hardware table is all _todo_).
+- Fix: reworded to future tense ("built to repeat them on a real microcontroller
+  once the board arrives"), consistent with the repo's "until the board arrives"
+  phrasing.
+
+Outcome: no result changed; three documentation wording fixes. The substance
+(numbers, sources, backing) was confirmed correct.

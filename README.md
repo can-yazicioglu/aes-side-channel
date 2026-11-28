@@ -2,8 +2,9 @@
 
 Correlation power analysis (CPA) recovers an AES-128 key from power
 traces. First-order Boolean masking stops that attack; a second-order
-attack breaks the masking again. This repository measures all three,
-first on simulated traces and then on a real microcontroller.
+attack breaks the masking again. This repository measures all three on
+simulated traces, and is built to repeat them on a real microcontroller once
+the board arrives.
 
 ## Results so far (simulated, Hamming-weight leakage + Gaussian noise)
 

@@ -15,8 +15,8 @@ final round carries it into exactly four ciphertext bytes (one diagonal).
 
 Those four differences are structured. Writing `delta` for the fault as it
 enters MixColumns, the four MixColumns output differences are
-`(2.delta, 3.delta, delta, delta)` in some rotation (the MixColumns matrix
-column). Through the final SubBytes and AddRoundKey, each affected ciphertext
+`(2.delta, delta, delta, 3.delta)` in some rotation (a column of the MixColumns
+matrix; this is its first column, for a fault in row 0). Through the final SubBytes and AddRoundKey, each affected ciphertext
 byte `c` satisfies
 
     c XOR c_faulty = S(a) XOR S(a XOR coeff.delta)
@@ -109,7 +109,7 @@ Then make three small changes and watch what happens (about 15 minutes):
     column.
 11. **What is the MixColumns matrix and where does it enter?** The fixed 2/3/1/1
     circulant; its coefficients are the `coeff` in the difference equation and
-    decide the `(2.delta, 3.delta, delta, delta)` spread.
+    decide the `(2.delta, delta, delta, 3.delta)` spread (its first column).
 12. **Why is the target "a model, not a chip"?** There is no hardware; a
     documented function maps glitch parameters to outcomes so the whole pipeline
     is reproducible.
