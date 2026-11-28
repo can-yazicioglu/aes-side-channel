@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# Phase gate runner. Usage: scripts/gate.sh <phase-number>
+# Runs every check for that phase; on full success appends a dated PASS entry to
+# docs/VERIFICATION.md. The next phase should start only after its gate passes.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+PHASE="${1:?usage: scripts/gate.sh <phase-number>}"
+LOG="docs/VERIFICATION.md"
+STAMP="$(date -u '+%Y-%m-%d %H:%M UTC')"
+PY="python3"
+declare -a RESULTS
+
+pass() { echo "  [PASS] $1"; RESULTS+=("PASS  $1"); }
+fail() { echo "  [FAIL] $1"; RESULTS+=("FAIL  $1"); FAILED=1; }
+FAILED=0
+
+check() { # check "name" command...
+  local name="$1"; shift
+  if "$@" >/tmp/gate_out 2>&1; then pass "$name"; else fail "$name"; echo "----"; tail -20 /tmp/gate_out; echo "----"; fi
+}
+
+echo "== Gate $PHASE ($STAMP) =="
+
+case "$PHASE" in
+  0)
+    check "C test (FIPS-197 + all mask pairs)" make c-test
+    check "Python unit tests" $PY -m pytest -q tests/test_sca.py
+    # sim reproduces the committed README numbers exactly
+    check "sim reproduces committed results.json" bash -c '
+      cp experiments/results.json /tmp/committed.json
+      '"$PY"' experiments/run_all.py >/dev/null
+      diff -q /tmp/committed.json experiments/results.json'
+    ;;
+  1)
+    # Normal firmware object is byte-identical with and without the fault hook.
+    # Both sources are compiled from the SAME basename (aes_masked.c) in separate
+    # dirs, so gcc embeds no filename difference; only the code could differ.
+    check "normal build byte-identical (fault hook invisible)" bash -c '
+      rm -rf build/gcheck && mkdir -p build/gcheck/orig build/gcheck/new
+      git show HEAD:firmware/aes_masked.c > build/gcheck/orig/aes_masked.c
+      cp firmware/aes_masked.c          build/gcheck/new/aes_masked.c
+      gcc -std=c99 -O2 -Wall -Wextra -Ifirmware -c build/gcheck/orig/aes_masked.c -o build/gcheck/orig/o.o
+      gcc -std=c99 -O2 -Wall -Wextra -Ifirmware -c build/gcheck/new/aes_masked.c  -o build/gcheck/new/o.o
+      cmp build/gcheck/orig/o.o build/gcheck/new/o.o'
+    check "existing C test still passes" make c-test
+    check "fault shared library builds (-Werror)" $PY -c "from sca import caes; caes.build_lib()"
+    check "C hook vs Python oracle (every round/byte) + sanity fails" $PY -m pytest -q tests/test_fault.py
+    ;;
+  2)
+    check "campaign unit + resume + recount tests" $PY -m pytest -q tests/test_campaign.py
+    ;;
+  3)
+    check "DFA recovers key + sanity checks that must fail" $PY -m pytest -q tests/test_dfa.py
+    ;;
+  4)
+    check "end-to-end scan->fault->key->check" $PY -m pytest -q tests/test_end_to_end.py
+    ;;
+  5)
+    check "countermeasure defeats DFA + TVLA" $PY -m pytest -q tests/test_countermeasure.py tests/test_tvla.py
+    ;;
+  *)
+    echo "unknown phase $PHASE"; exit 2 ;;
+esac
+
+{
+  echo ""
+  echo "## Gate $PHASE - $STAMP"
+  for r in "${RESULTS[@]}"; do echo "- $r"; done
+} >> "$LOG"
+
+if [ "$FAILED" -ne 0 ]; then
+  echo "GATE $PHASE FAILED"; echo "- RESULT: FAILED" >> "$LOG"; exit 1
+fi
+echo "- RESULT: all checks passed" >> "$LOG"
+echo "GATE $PHASE PASSED"
