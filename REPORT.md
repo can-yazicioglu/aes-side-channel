@@ -33,6 +33,10 @@ documented software model.
   last MixColumns, recovering the last round key and the master key.
 - An end-to-end attack (`experiments/fault_end_to_end.py`): scan, locate faults,
   recover the key, check it.
+- A redundancy countermeasure (`aes128_encrypt_redundant`) that defeats the
+  single-fault DFA, with a note on what it does not cover (`docs/COUNTERMEASURE.md`).
+- A fixed-vs-random TVLA (`sca/tvla.py`) on the simulated traces, unmasked and
+  masked, first and second order.
 - Documentation: `README.md` section, `docs/FAULT_EXPLAINER.md`, `docs/CLAIMS.md`,
   `docs/FAULT_NOTES.md`, `docs/SOURCES.md`, `docs/FAULT_PLAN.md`,
   `docs/DECISIONS.md`, `docs/VERIFICATION.md`.
@@ -52,6 +56,10 @@ documented software model.
 - **Campaign correct.** A crashed-then-resumed run reproduces the uninterrupted
   log; an independent recount agrees with the CSV; faults and resets appear only
   where the model documents them (Gate 2).
+- **Countermeasure and TVLA (Gate 5).** The redundancy countermeasure makes the
+  DFA fail; an identical double fault still bypasses it (documented). The TVLA
+  shows the unmasked implementation leaking at first order, the masking stopping
+  first-order leakage, and the second-order test breaking the masking.
 - **Reproducible.** Fixed seeds; the fault-count measurement gives identical
   numbers on two runs; every headline number has a command.
 
@@ -63,6 +71,8 @@ documented software model.
 | Faults for the full key (2000 trials) | median 13, IQR 11-17, max 39 | `python experiments/dfa_fault_counts.py` |
 | Trials recovering the correct key | 2000 / 2000 | `python experiments/dfa_fault_counts.py` |
 | End-to-end attack | recovers the key (~11 faults) | `make attack` |
+| Redundancy countermeasure | DFA fails; double-fault bypass shown | `make countermeasure-test` |
+| TVLA (simulated traces) | unmasked leaks 1st; masked leaks only 2nd | `python experiments/run_tvla.py` |
 | All README fault numbers reproduce | pass | `python experiments/check_claims.py` |
 | Campaign outcome map | NORMAL/FAULT/RESET regions | `python experiments/run_campaign.py` |
 
@@ -71,10 +81,10 @@ ciphertexts (agrees); Piret-Quisquater [S1] need 2 with a stronger round-8 fault
 
 ## What failed or was skipped
 
-- **Phase 5 (stretch) not yet done:** the redundancy countermeasure and the TVLA
-  leakage assessment. The minimum set (Phases 0-4, 6-8) is complete; Phase 5 is
-  added only with time to spare and does not block anything above.
-- No other checks were skipped. No check was worked around.
+- Nothing was skipped. The minimum set (Phases 0-4, 6-8) and the Phase 5 stretch
+  (redundancy countermeasure and TVLA) are all done and verified. No check was
+  worked around; where a gate's harness had a bug (filename-dependent object
+  comparison) it was fixed and the real invariant re-verified.
 
 ## Claims Can may make (each strictly true and backed by a file)
 
@@ -94,6 +104,10 @@ ciphertexts (agrees); Piret-Quisquater [S1] need 2 with a stronger round-8 fault
   (Gate 1; `docs/VERIFICATION.md`)
 - "I wrote sanity checks that must fail, and they do." (`tests/test_dfa.py`,
   `tests/test_fault.py`)
+- "A redundancy countermeasure defeats the single-fault DFA, and I show the
+  identical-double-fault case it does not cover." (`tests/test_countermeasure.py`)
+- "A fixed-vs-random TVLA shows the masking stopping first-order leakage and the
+  second-order test breaking it, on simulated traces." (`tests/test_tvla.py`)
 
 ## Claims Can must NOT make
 

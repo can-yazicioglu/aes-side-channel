@@ -65,6 +65,29 @@ Reproduce (all simulated):
 All fault-injection results come from a simulated target; no hardware was
 glitched.
 
+## Countermeasures and leakage assessment (simulated)
+
+**Redundancy against the fault attack.** A compute-twice-and-compare
+countermeasure (`aes128_encrypt_redundant`) catches the single fault and
+suppresses the output, so the DFA collects nothing and fails. It does not catch
+an identical fault injected into both computations; that case still leaks (see
+`docs/COUNTERMEASURE.md`).
+
+**TVLA on the power traces.** A fixed-vs-random Welch t-test (Goodwill et al.,
+threshold |t| > 4.5) on the existing simulated traces, run on two independent
+data sets:
+
+| Implementation | First order | Second order (centred product) |
+|---|---|---|
+| Unmasked | leak (\|t\| far above 4.5) | no second share to combine |
+| Masked | no leak (\|t\| below 4.5) | leak (masking broken) |
+
+The masked implementation survives the first-order test and falls to the
+second-order one, matching the CPA result above. Reproduce:
+
+    make countermeasure-test   # redundancy defeats the DFA
+    python experiments/run_tvla.py   # the TVLA table
+
 ## What is here
 
 - `firmware/aes_masked.c`: AES-128 in C99, unmasked and masked (table
@@ -76,7 +99,7 @@ glitched.
   second-order CPA with centred-product combining (Prouff et al., 2009). Also
   the fault pieces: an independent Python AES oracle (`aes_fault.py`), the
   simulated target model (`target_model.py`), the campaign runner
-  (`campaign.py`) and the DFA (`dfa.py`).
+  (`campaign.py`), the DFA (`dfa.py`) and the TVLA test (`tvla.py`).
 - `capture/capture.py`: ChipWhisperer capture script (untested until the board arrives).
 - `experiments/`: scripts that produce every number in this README, including
   the fault campaign, the DFA fault-count measurement and the end-to-end attack.
@@ -106,8 +129,11 @@ glitched.
 ## Next steps
 
 1. Capture 5,000 unmasked traces on the Nano and fill the hardware table.
-2. Run a TVLA fixed-vs-random t-test (|t| > 4.5) on both builds.
+2. Re-run the TVLA fixed-vs-random t-test (done here on simulated traces) on the
+   captured hardware traces.
 3. Replace the single mask with 16 independent masks and measure again.
+4. Run the fault campaign on a real ChipWhisperer target (the hardware backend
+   stub) and compare the fault counts with the simulated ones here.
 
 ## Licence
 

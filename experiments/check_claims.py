@@ -51,6 +51,18 @@ def main():
     print("end-to-end:", "recovered" if r["success"] else "FAILED",
           f"with {r['faults_used']} faults")
 
+    # Claim 18: TVLA detection pattern (unmasked 1st leaks, masked 2nd leaks,
+    # masked 1st and unmasked-2nd-product do not).
+    from sca.tvla import tvla
+    expected = {("unmasked", 1): True, ("unmasked", 2): False,
+                ("masked", 1): False, ("masked", 2): True}
+    key = bytes.fromhex("2b7e151628aed2a6abf7158809cf4f3c")
+    for (kind, order), exp in expected.items():
+        got = tvla(kind, order, key, n=20000, sigma=1.0, seed=1)["leak_detected"]
+        if got != exp:
+            failures.append(f"TVLA {kind} order{order}: expected leak={exp}, got {got}")
+    print("TVLA detection pattern:", "as expected" if not any("TVLA" in f for f in failures) else "MISMATCH")
+
     if failures:
         print("\nCLAIMS CHECK FAILED:")
         for f in failures:

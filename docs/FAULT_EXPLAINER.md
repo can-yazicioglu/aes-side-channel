@@ -132,5 +132,7 @@ Then make three small changes and watch what happens (about 15 minutes):
 19. **What countermeasure stops it, and what does it miss?** Redundancy (compute
     twice, compare, suppress the output on mismatch) stops a single fault; it does
     not stop identical faults in both computations or faults on the comparison.
-20. **What would you do next?** Run it on a real ChipWhisperer target, then add
-    double faults and a TVLA leakage assessment to the same firmware.
+20. **What would you do next?** The redundancy countermeasure and a fixed-vs-random
+    TVLA are already here (simulated); next is running the campaign and the TVLA
+    on a real ChipWhisperer target, then double-fault attacks that defeat the
+    redundancy, and a 16-mask scheme.

@@ -1,4 +1,4 @@
-.PHONY: test sim c-test fault-lib fault-test campaign-test dfa-test e2e-test attack clean
+.PHONY: test sim c-test fault-lib fault-test campaign-test dfa-test e2e-test attack countermeasure-test tvla clean
 
 test: c-test
 	python3 -m pytest -q tests
@@ -31,6 +31,12 @@ e2e-test: fault-lib
 # One command: scan -> locate faults -> collect -> recover key -> check.
 attack: fault-lib
 	python3 experiments/fault_end_to_end.py
+
+countermeasure-test: fault-lib
+	python3 -m pytest -q tests/test_countermeasure.py
+
+tvla:
+	python3 experiments/run_tvla.py
 
 clean:
 	rm -f firmware/test_host

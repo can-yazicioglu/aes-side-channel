@@ -21,6 +21,9 @@ quantitative results and fails if any README number differs.
 | 13 | The end-to-end command scans, recovers the key and checks it, exiting non-zero on a wrong key | `experiments/fault_end_to_end.py`; `tests/test_end_to_end.py` |
 | 14 | A wrong round, a no-fault pair, and a wrong MixColumns coefficient all fail to recover the key | `tests/test_dfa.py` (three sanity tests) |
 | 15 | All fault-injection results are simulated; no hardware is glitched | No hardware backend is implemented (`sca/campaign.py::HardwareBackend` is a stub) |
+| 16 | A redundancy countermeasure catches the single fault, suppresses the output, and the DFA then fails | `tests/test_countermeasure.py::test_countermeasure_defeats_the_dfa`; `docs/COUNTERMEASURE.md` |
+| 17 | An identical fault in both computations bypasses the countermeasure | `tests/test_countermeasure.py::test_limitation_identical_fault_in_both_computations_bypasses_it` |
+| 18 | TVLA: unmasked leaks at first order; masking stops first-order leakage; the second-order test breaks the masking | `tests/test_tvla.py`; `experiments/run_tvla.py`; [S6], [S7] |
 
 Regenerate everything and check the numbers:
 
