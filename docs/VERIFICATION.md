@@ -36,3 +36,10 @@ Baseline recorded before any change (Phase 0):
 ## Gate 4 - 2026-11-28 21:37 UTC
 - PASS  end-to-end scan->fault->key->check
 - RESULT: all checks passed
+
+## Gate 6 - 2026-11-28 21:41 UTC
+- PASS  README fault numbers regenerate exactly
+- PASS  README heat map image exists
+- PASS  no overclaim words in README
+- PASS  full test suite passes
+- RESULT: all checks passed

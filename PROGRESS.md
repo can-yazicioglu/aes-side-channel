@@ -40,14 +40,17 @@ A new chat can continue from this file plus the repository alone.
   round-9 ones, recovers the key and checks it; exits non-zero on a wrong key.
   Gate 4.
 
+- Phase 6: README "Fault injection (simulated)" section (result table + heat
+  map + reproduce command + simulated disclaimer); docs/FAULT_EXPLAINER.md
+  (worked maths, 30-minute path, 20 interview Q&A); docs/CLAIMS.md with a
+  regeneration check (experiments/check_claims.py); REPORT.md. Gate 6.
+
 ## In progress
-- Phase 6: README section, FAULT_EXPLAINER.md, CLAIMS.md.
+- Phase 7: fresh-eyes review (>= 2 rounds).
 
 ## Next
-- Phase 5 (stretch): redundancy countermeasure + TVLA.
-- Phase 6: README section, FAULT_EXPLAINER.md, CLAIMS.md.
-- Phase 7: fresh-eyes review (>= 2 rounds).
 - Phase 8: release audit + GitHub (gated on GO PUBLIC).
+- Phase 5 (stretch, only if time after 7-8): redundancy countermeasure + TVLA.
 
 ## How to reproduce so far
 - `make test` - C test + Python unit tests (existing).
