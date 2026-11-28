@@ -39,14 +39,14 @@ def test_resume_equals_uninterrupted(tmp_path):
     backend = SimulatedBackend(KEY, PT, seed=SEED)
 
     full = tmp_path / "full.jsonl"
-    run_campaign(backend, points, attempts, full, seed=SEED)
+    run_campaign(backend, points, attempts, full)
     full_recs = read_log(full)
 
     # simulate a crash: keep only the first K lines, then resume
     k = len(full_recs) // 3
     crashed = tmp_path / "crashed.jsonl"
     crashed.write_text("".join(full.read_text().splitlines(keepends=True)[:k]))
-    run_campaign(backend, points, attempts, crashed, seed=SEED, resume=True)
+    run_campaign(backend, points, attempts, crashed, resume=True)
     resumed_recs = read_log(crashed)
 
     assert _strip_time(resumed_recs) == _strip_time(full_recs)
@@ -56,7 +56,7 @@ def test_recount_matches_csv(tmp_path):
     points, attempts = _small_points(), 4
     backend = SimulatedBackend(KEY, PT, seed=SEED)
     log = tmp_path / "log.jsonl"
-    run_campaign(backend, points, attempts, log, seed=SEED)
+    run_campaign(backend, points, attempts, log)
     csv_path = tmp_path / "map.csv"
     write_csv(log, csv_path)
 
@@ -75,7 +75,7 @@ def test_classification_is_consistent(tmp_path):
     points, attempts = _small_points(), 4
     backend = SimulatedBackend(KEY, PT, seed=SEED)
     log = tmp_path / "log.jsonl"
-    run_campaign(backend, points, attempts, log, seed=SEED)
+    run_campaign(backend, points, attempts, log)
     ref = backend.correct_ciphertext().hex()
     for r in read_log(log):
         ct = r["ciphertext"]
@@ -91,7 +91,7 @@ def test_fault_and_reset_regions_match_model(tmp_path):
     points = build_grid({"offset": range(0, 40, 2), "width": range(0, 40, 2)})
     backend = SimulatedBackend(KEY, PT, seed=SEED)
     log = tmp_path / "log.jsonl"
-    run_campaign(backend, points, 6, log, seed=SEED)
+    run_campaign(backend, points, 6, log)
     for r in read_log(log):
         w = r["point"]["width"]
         if r["outcome"] == "fault":
@@ -106,7 +106,7 @@ def test_round9_band_yields_four_byte_diagonal_faults(tmp_path):
     points = build_grid({"offset": range(32, 36), "width": [18]})
     backend = SimulatedBackend(KEY, PT, seed=SEED)
     log = tmp_path / "log.jsonl"
-    run_campaign(backend, points, 20, log, seed=SEED)
+    run_campaign(backend, points, 20, log)
     ref = backend.correct_ciphertext()
     faults = [r for r in read_log(log) if r["outcome"] == "fault"]
     assert faults, "expected some faults in the round-9 band"

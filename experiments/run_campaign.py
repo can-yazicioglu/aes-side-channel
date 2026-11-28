@@ -44,7 +44,7 @@ def main(argv=None):
     backend = SimulatedBackend(DEMO_KEY, DEMO_PT, seed=a.seed)
     points = build_grid({"offset": range(0, a.offset_max, a.step),
                          "width": range(0, a.width_max, a.step)})
-    n = run_campaign(backend, points, a.attempts, log, seed=a.seed, resume=a.resume)
+    n = run_campaign(backend, points, a.attempts, log, resume=a.resume)
     write_csv(log, csv_path)
     write_heatmap(log, png, x_axis="offset", y_axis="width")
 

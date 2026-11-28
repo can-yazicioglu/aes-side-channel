@@ -107,17 +107,20 @@ def _load_done(log_path):
 # --------------------------------------------------------------------------- #
 # Runner                                                                       #
 # --------------------------------------------------------------------------- #
-def run_campaign(backend: Backend, points, attempts, log_path, seed=0, resume=True):
+def run_campaign(backend: Backend, points, attempts, log_path, resume=True):
     """Run (or resume) a campaign, appending one JSON line per attempt.
 
     Returns the number of attempts newly written. Finished (point, attempt)
     pairs already in the log are skipped, so an interrupted run resumes to the
-    same final log (the per-record wall-clock `time` aside).
+    same final log (the per-record wall-clock `time` aside). The logged `seed`
+    is the backend's own seed - the value that actually drove the randomness -
+    not a separate argument, so the log always documents how to reproduce it.
     """
     log_path = pathlib.Path(log_path)
     log_path.parent.mkdir(parents=True, exist_ok=True)
     done = _load_done(log_path) if resume else set()
     reference = backend.correct_ciphertext()
+    seed = getattr(backend, "seed", None)
     written = 0
     with log_path.open("a") as f:
         for point in points:

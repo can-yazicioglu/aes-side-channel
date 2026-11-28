@@ -32,13 +32,15 @@ case "$PHASE" in
       diff -q /tmp/committed.json experiments/results.json'
     ;;
   1)
-    # Normal firmware object is byte-identical with and without the fault hook.
-    # Both sources are compiled from the SAME basename (aes_masked.c) in separate
-    # dirs, so gcc embeds no filename difference; only the code could differ.
-    check "normal build byte-identical (fault hook invisible)" bash -c '
+    # Normal firmware object is byte-identical to the baseline on main (the fault
+    # work only adds code behind -DAES_FAULT). Both sources are compiled from the
+    # SAME basename in separate dirs, so gcc embeds no filename difference; only
+    # the code could differ. Falls back to the first commit if main is absent.
+    check "normal build byte-identical to baseline (fault code invisible)" bash -c '
+      base="$(git rev-parse origin/main 2>/dev/null || git rev-parse main 2>/dev/null || git rev-list --max-parents=0 HEAD | tail -1)"
       rm -rf build/gcheck && mkdir -p build/gcheck/orig build/gcheck/new
-      git show HEAD:firmware/aes_masked.c > build/gcheck/orig/aes_masked.c
-      cp firmware/aes_masked.c          build/gcheck/new/aes_masked.c
+      git show "$base:firmware/aes_masked.c" > build/gcheck/orig/aes_masked.c
+      cp firmware/aes_masked.c             build/gcheck/new/aes_masked.c
       gcc -std=c99 -O2 -Wall -Wextra -Ifirmware -c build/gcheck/orig/aes_masked.c -o build/gcheck/orig/o.o
       gcc -std=c99 -O2 -Wall -Wextra -Ifirmware -c build/gcheck/new/aes_masked.c  -o build/gcheck/new/o.o
       cmp build/gcheck/orig/o.o build/gcheck/new/o.o'
