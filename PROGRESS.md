@@ -27,11 +27,18 @@ A new chat can continue from this file plus the repository alone.
   recount (experiments/recount_campaign.py). Crash-resume and recount oracles
   pass (tests/test_campaign.py). Gate 2.
 
+- Phase 3: DFA for single-byte faults before the last MixColumns (sca/dfa.py),
+  all tables derived from the real cipher. Recovers the master key for every
+  tested key; sanity checks (wrong round, no fault, wrong MixColumns
+  coefficient) fail as required (tests/test_dfa.py). Measured full-key fault
+  count over 2000 trials (20 seeds x 100 keys): median 13, IQR 11-17, max 39,
+  every trial correct; well under Dusart's < 50, far above Piret-Quisquater's 2
+  (weaker round-9 model). Deterministic across two runs. Gate 3.
+
 ## In progress
-- Phase 3: DFA key recovery + fault-count measurement.
+- Phase 4: end-to-end one command.
 
 ## Next
-- Phase 4: end-to-end one command.
 - Phase 5 (stretch): redundancy countermeasure + TVLA.
 - Phase 6: README section, FAULT_EXPLAINER.md, CLAIMS.md.
 - Phase 7: fresh-eyes review (>= 2 rounds).

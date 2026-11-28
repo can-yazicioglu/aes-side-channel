@@ -28,3 +28,7 @@ Baseline recorded before any change (Phase 0):
 ## Gate 2 - 2026-11-28 21:26 UTC
 - PASS  campaign unit + resume + recount tests
 - RESULT: all checks passed
+
+## Gate 3 - 2026-11-28 21:35 UTC
+- PASS  DFA recovers key + sanity checks that must fail
+- RESULT: all checks passed
