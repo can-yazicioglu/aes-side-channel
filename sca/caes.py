@@ -45,6 +45,8 @@ def _load():
     lib.aes128_encrypt.argtypes = [ctypes.c_char_p, ctypes.c_char_p]
     lib.aes128_encrypt_fault.argtypes = [ctypes.c_char_p, ctypes.c_char_p,
                                          ctypes.c_int, ctypes.c_int, ctypes.c_ubyte]
+    lib.aes128_encrypt_redundant.argtypes = [ctypes.c_char_p, ctypes.c_char_p,
+                                             ctypes.c_int, ctypes.c_int, ctypes.c_ubyte, ctypes.c_int]
     _lib = lib
     return lib
 
@@ -68,6 +70,16 @@ def encrypt_fault(rk, pt, fround, fbyte, fval):
     lib = _load()
     buf = ctypes.create_string_buffer(bytes(pt), 16)
     lib.aes128_encrypt_fault(bytes(rk), buf, int(fround), int(fbyte), int(fval) & 0xFF)
+    return bytes(buf.raw[:16])
+
+
+def encrypt_redundant(rk, pt, fround, fbyte, fval, fault_both=False):
+    """Redundancy-protected encryption. Returns the ciphertext, or all-zero when
+    the fault is caught (output suppressed)."""
+    lib = _load()
+    buf = ctypes.create_string_buffer(bytes(pt), 16)
+    lib.aes128_encrypt_redundant(bytes(rk), buf, int(fround), int(fbyte),
+                                 int(fval) & 0xFF, 1 if fault_both else 0)
     return bytes(buf.raw[:16])
 
 

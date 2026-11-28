@@ -13,5 +13,12 @@ void aes128_encrypt_masked(const uint8_t rk[176], uint8_t block[16], uint8_t m_i
  * before the last MixColumns (DFA), use fround==9. */
 void aes128_encrypt_fault(const uint8_t rk[176], uint8_t block[16],
                           int fround, int fbyte, uint8_t fval);
+
+/* Redundancy countermeasure: compute the encryption twice and compare; on a
+ * mismatch, suppress the output (write all-zero) so no faulty ciphertext leaks.
+ * The fault hits the first computation; it hits the second too iff fault_both.
+ * Test-build only. */
+void aes128_encrypt_redundant(const uint8_t rk[176], uint8_t block[16],
+                              int fround, int fbyte, uint8_t fval, int fault_both);
 #endif
 #endif

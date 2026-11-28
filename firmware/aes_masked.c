@@ -108,4 +108,22 @@ void aes128_encrypt_fault(const uint8_t rk[176], uint8_t s[16],
         add_rk(s, rk + 16 * r);
     }
 }
+
+/* Redundancy countermeasure (compute twice, compare, suppress on mismatch).
+ * Models a transient fault that hits one of two redundant computations: the
+ * two results then differ and the output is withheld (all-zero), so no faulty
+ * ciphertext leaks to a DFA. If fault_both is set, the same fault hits both
+ * computations, they agree, and the faulty output is NOT caught: that is the
+ * attack the countermeasure does not cover (see docs/COUNTERMEASURE.md). */
+void aes128_encrypt_redundant(const uint8_t rk[176], uint8_t s[16],
+                              int fround, int fbyte, uint8_t fval, int fault_both) {
+    uint8_t a[16], b[16];
+    for (int i = 0; i < 16; i++) { a[i] = s[i]; b[i] = s[i]; }
+    aes128_encrypt_fault(rk, a, fround, fbyte, fval);
+    aes128_encrypt_fault(rk, b, fault_both ? fround : 0, fbyte, fault_both ? fval : 0);
+    int mismatch = 0;
+    for (int i = 0; i < 16; i++) if (a[i] != b[i]) mismatch = 1;
+    if (mismatch) { for (int i = 0; i < 16; i++) s[i] = 0x00; }   /* suppress */
+    else          { for (int i = 0; i < 16; i++) s[i] = a[i]; }
+}
 #endif
