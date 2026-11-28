@@ -21,11 +21,16 @@ A new chat can continue from this file plus the repository alone.
   ctypes loader (sca/caes.py); oracle cross-check for every round/byte and a
   deterministic planted-bug test (tests/test_fault.py). Gate 1.
 
+- Phase 2: documented simulated target model (sca/target_model.py); generic
+  resumable campaign runner with a simulated backend and a hardware stub
+  (sca/campaign.py); CSV + PNG outcome map (sca/outcome_map.py); independent
+  recount (experiments/recount_campaign.py). Crash-resume and recount oracles
+  pass (tests/test_campaign.py). Gate 2.
+
 ## In progress
-- Phase 2: target model + campaign runner.
+- Phase 3: DFA key recovery + fault-count measurement.
 
 ## Next
-- Phase 3: DFA key recovery + fault-count measurement.
 - Phase 4: end-to-end one command.
 - Phase 5 (stretch): redundancy countermeasure + TVLA.
 - Phase 6: README section, FAULT_EXPLAINER.md, CLAIMS.md.

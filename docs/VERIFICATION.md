@@ -24,3 +24,7 @@ Baseline recorded before any change (Phase 0):
 - PASS  fault shared library builds (-Werror)
 - PASS  C hook vs Python oracle (every round/byte) + sanity fails
 - RESULT: all checks passed
+
+## Gate 2 - 2026-11-28 21:26 UTC
+- PASS  campaign unit + resume + recount tests
+- RESULT: all checks passed
