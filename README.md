@@ -138,6 +138,14 @@ second-order one, matching the CPA result above. Reproduce:
 4. Run the fault campaign on a real ChipWhisperer target (the hardware backend
    stub) and compare the fault counts with the simulated ones here.
 
+## AI use
+
+This repository was built with help from Anthropic's Claude,
+used as a coding agent. I wrote the project specification (scope, fault
+model, verification rules and acceptance criteria) and made the design and
+publishing decisions. I also did the literature research with Claude's assists. Claude wrote the code, tests and documentation under my supervision and fixes, and ran independent AI review passes. I read the code, ran the full pipeline and checked the results against the cited
+papers. I am responsible for every claim here, and every number can be regenerated with the commands above.
+
 ## Licence
 
 MIT
